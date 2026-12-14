@@ -1,0 +1,182 @@
+:root {
+  --bg: #10131a;
+  --surface: #171b24;
+  --border: #262c3a;
+  --text: #e3e7ef;
+  --muted: #8a93a6;
+  --accent: #a5b4fc;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --border: #dde2ec;
+    --text: #172030;
+    --muted: #64708a;
+    --accent: #4f46e5;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--sans);
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+a {
+  color: inherit;
+}
+
+/* Header */
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+header p {
+  margin: 0;
+}
+
+/* Sections */
+
+section {
+  margin-top: 2.5rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Links */
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.links li + li {
+  border-top: 1px solid var(--border);
+}
+
+.links a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  background: color-mix(in oklab, var(--brand, var(--muted)) 12%, var(--surface));
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--brand, var(--accent));
+  outline-offset: -2px;
+}
+
+.links img {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.twitter     { --brand: #1da1f2; }
+.discord     { --brand: #5865f2; }
+.github      { --brand: var(--text); }
+.anilist     { --brand: #02a9ff; }
+.steam       { --brand: #66c0f4; }
+.playstation { --brand: #2d7ff9; }
+.telegram    { --brand: #26a5e4; }
+
+@media (prefers-color-scheme: light) {
+  .steam       { --brand: #1b2838; }
+  .playstation { --brand: #003791; }
+}
+
+.links .handle {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Game IDs */
+
+.ids {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ids div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+}
+
+.ids div + div {
+  border-top: 1px solid var(--border);
+}
+
+.ids dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  user-select: all;
+}
+
+.ids dt {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ids img {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.ids small {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  user-select: none;
+}
